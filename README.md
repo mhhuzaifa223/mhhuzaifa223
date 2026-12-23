@@ -8,28 +8,44 @@ I enjoy troubleshooting technical issues, finding root causes, and building reli
 
 ## Technical Skills
 
-- **Cloud:** AWS, EC2, EKS, ECR, VPC, IAM, RDS, S3, Systems Manager
+- **Cloud:** AWS, EC2, EKS, ECR, CloudFront, ACM, VPC, IAM, RDS, S3, CloudWatch, SNS, Systems Manager
 - **Containers:** Docker, Kubernetes, Helm
 - **Infrastructure as Code:** Terraform, Ansible
-- **CI/CD:** GitHub Actions, Jenkins
-- **Monitoring & Logging:** Prometheus, Grafana, Loki, Alloy
+- **CI/CD:** GitHub Actions (OIDC), Jenkins
+- **Monitoring & Logging:** Prometheus, Grafana, Loki, Alloy, CloudWatch
 - **Scripting & Operating Systems:** Linux, Bash, Python
 - **Version Control:** Git, GitHub
 - **Security:** Gitleaks, Trivy, dependency vulnerability scanning
 
-## Featured Projects
+## Featured Project
+
+### Production AWS Deployment for an HR Compliance Web App
+
+Took an existing HR compliance web app (React frontend, FastAPI and PostgreSQL backend) to production in a client's own AWS account.
+
+- Built the infrastructure with Terraform, with state in a versioned, private S3 bucket.
+- Website on a private S3 bucket behind CloudFront with ACM HTTPS; API on an ARM EC2 instance running Nginx and the app in Docker, with no SSH (access through SSM Session Manager).
+- RDS PostgreSQL 16 in a private subnet, encrypted, with 7-day backups and a tested point-in-time restore.
+- GitHub Actions pipeline using OIDC (no stored AWS keys): checks, ARM image build, ECR, deploy through SSM Run Command, health check, and automatic rollback.
+- CloudWatch alarms to SNS email, and a handover and operations guide for the client.
+
+**Technologies:** Terraform, CloudFront, S3, ACM, EC2, RDS, SSM, ECR, CloudWatch, SNS, Docker, Nginx, GitHub Actions
+
+[Read the case study](https://mhhuzaifa.com/projects/client-hr-compliance-aws/)
+
+## Personal Projects
 
 ### 1. Saleor E-Commerce Deployment on Amazon EKS
 
-Deployed a containerized e-commerce application on AWS EKS using Terraform, Kubernetes, Helm, Amazon ECR, RDS, and Valkey.
+Deployed an open-source e-commerce application on AWS EKS using Terraform, Kubernetes manifests, Amazon RDS PostgreSQL, and Valkey, with HTTPS through an ALB and ACM.
 
 - Automated AWS infrastructure provisioning with Terraform.
-- Worked with Kubernetes deployments, services, Helm charts, and container images.
-- Configured application integration with PostgreSQL and Valkey.
-- Troubleshot IAM permissions, pod scheduling, node readiness, and deployment issues.
-- Applied secret scanning to help identify exposed credentials.
+- Worked with Kubernetes deployments, services, ingress, and container images.
+- Configured application integration with PostgreSQL (SSL) and Valkey.
+- Set up Prometheus, Grafana, and Alertmanager with email alerts.
+- Maintained a separate Helm chart, validated with `helm lint` and `helm template` in GitHub Actions.
 
-**Technologies:** AWS, EKS, Terraform, Kubernetes, Helm, Docker, PostgreSQL, Valkey
+**Technologies:** AWS, EKS, Terraform, Kubernetes, Helm, Docker, PostgreSQL, Valkey, Prometheus, Grafana
 
 [View Repository](https://github.com/mhhuzaifa223/saleor-eks)
 
@@ -48,11 +64,11 @@ Built a CI/CD workflow using GitHub Actions to validate application changes and 
 
 ### 3. AWS Infrastructure Automation
 
-Worked on infrastructure provisioning and server configuration using Terraform, Ansible, Jenkins, and AWS services.
+Worked on infrastructure provisioning and verification using Terraform, Ansible, Jenkins, and AWS services.
 
-- Automated infrastructure provisioning with Terraform.
-- Used Ansible for Linux server and Nginx configuration.
-- Worked with Jenkins for pipeline validation and deployment tasks.
+- Automated infrastructure provisioning with Terraform, with remote state in an encrypted S3 bucket.
+- Built a Jenkins pipeline with a saved plan and a manual approval step before apply.
+- Used AWS Systems Manager and Ansible for Nginx and Linux health checks.
 - Practised troubleshooting IAM permissions, AWS Systems Manager, Terraform state, and configuration issues.
 
 **Technologies:** AWS, Terraform, Ansible, Jenkins, EC2, IAM, Systems Manager, Linux, Bash
@@ -124,7 +140,9 @@ Universitatea Politehnica Timișoara, Romania
 
 ## Connect With Me
 
+- **Portfolio:** https://mhhuzaifa.com
 - **GitHub:** https://github.com/mhhuzaifa223
 - **LinkedIn:** https://www.linkedin.com/in/muhammad-huzaifa-668b63224
+- **Upwork:** https://www.upwork.com/freelancers/~0190eca5f75b6f5ee0
 - **Email:** mhhuzaifa223@gmail.com
-- **Location:** Timișoara, Romania
+- **Location:** Bucharest, Romania
