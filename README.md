@@ -31,7 +31,7 @@ Took an existing HR compliance web app (React frontend, FastAPI and PostgreSQL b
 
 **Technologies:** Terraform, CloudFront, S3, ACM, EC2, RDS, SSM, ECR, CloudWatch, SNS, Docker, Nginx, GitHub Actions
 
-[Read the case study](https://mhhuzaifa.com/projects/client-hr-compliance-aws/)
+[View Repository](https://github.com/mhhuzaifa223/aws-production-deployment-case-study) · [Read the case study](https://mhhuzaifa.com/projects/client-hr-compliance-aws/)
 
 ## Personal Projects
 
